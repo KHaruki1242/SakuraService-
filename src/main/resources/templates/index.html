@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Sakurazaka46 Photo Finder</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #fce4ec; text-align: center; color: #333; }
+        h1 { color: #d81b60; margin-top: 30px; }
+        .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 20px; }
+        .card { background: white; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 15px; width: 200px; transition: transform 0.2s; }
+        .card:hover { transform: scale(1.05); }
+        .card img { width: 100%; border-radius: 10px; }
+        .card h3 { margin: 15px 0 5px; font-size: 1.2em; color: #c2185b; }
+        .card p { font-size: 0.9em; color: #666; }
+    </style>
+</head>
+<body>
+
+    <h1>🌸 櫻坂46 フォト解析システム 🌸</h1>
+    <p>S3の画像とRDSのデータを照合しています...</p>
+	
+	<div class="gallery">
+	    <div class="card" th:each="m : ${memberList}">
+	        <img th:src="${m.imageUrl}" alt="メンバー写真">
+	        <h3 th:text="${m.name}">メンバー名</h3>
+	        <p th:text="'file_key: ' + ${m.fileKey}">file_key</p>
+	    </div>
+	</div>
+
+    <div class="gallery">
+        <div class="card">
+            <img src="https://via.placeholder.com/150" alt="メンバー写真">
+            <h3>メンバー名</h3>
+            <p>file_key: morita</p>
+        </div>
+        
+        <div class="card">
+            <img src="https://via.placeholder.com/150" alt="メンバー写真">
+            <h3>メンバー名</h3>
+            <p>file_key: ten</p>
+        </div>
+    </div>
+
+</body>
+</html>
